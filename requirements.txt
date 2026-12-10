@@ -1,0 +1,7 @@
+python-dotenv
+confluent-kafka==2.3.0
+pydantic
+pandas
+snowflake-connector-python[pandas]
+requests
+pytest

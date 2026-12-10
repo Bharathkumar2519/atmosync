@@ -1,0 +1,28 @@
+version: 2
+
+unit_tests:
+  - name: test_spoilage_risk_and_trip_logic
+    model: int_spoilage_readings
+    given:
+      - input: ref('stg_telemetry')
+        rows:
+          - {event_id: 'e1', container_id: 'C1', event_ts: '2026-12-05 10:00:00', temperature_c: 11.5, humidity_pct: 92, vibration_g: 0.2, latitude: 17.385, longitude: 78.4867, commodity: 'tomato', origin_market: 'Hyderabad', destination_market: 'Mumbai', ingested_at: '2026-12-05 10:00:01'}
+          - {event_id: 'e2', container_id: 'C1', event_ts: '2026-12-05 10:05:00', temperature_c: 11.5, humidity_pct: 92, vibration_g: 0.2, latitude: 17.385, longitude: 78.4867, commodity: 'tomato', origin_market: 'Hyderabad', destination_market: 'Mumbai', ingested_at: '2026-12-05 10:05:01'}
+          - {event_id: 'e3', container_id: 'C1', event_ts: '2026-12-05 11:05:00', temperature_c: 11.5, humidity_pct: 92, vibration_g: 0.2, latitude: 17.385, longitude: 78.4867, commodity: 'tomato', origin_market: 'Hyderabad', destination_market: 'Mumbai', ingested_at: '2026-12-05 11:05:01'}
+          - {event_id: 'e4', container_id: 'C2', event_ts: '2026-12-05 10:00:00', temperature_c: 22, humidity_pct: 65, vibration_g: 0.2, latitude: 17.385, longitude: 78.4867, commodity: 'strawberry', origin_market: 'Hyderabad', destination_market: 'Mumbai', ingested_at: '2026-12-05 10:00:01'}
+          - {event_id: 'e5', container_id: 'C3', event_ts: '2026-12-05 10:00:00', temperature_c: 18, humidity_pct: 92, vibration_g: 0.2, latitude: 17.385, longitude: 78.4867, commodity: 'tomato', origin_market: 'Hyderabad', destination_market: 'Mumbai', ingested_at: '2026-12-05 10:00:01'}
+      - input: ref('stg_commodity_specs')
+        rows:
+          - {commodity: 'tomato', temp_min_c: 10, temp_max_c: 13, humidity_min_pct: 90, humidity_max_pct: 95, shelf_life_days: 10, q10: 2.2}
+          - {commodity: 'strawberry', temp_min_c: 0, temp_max_c: 2, humidity_min_pct: 90, humidity_max_pct: 95, shelf_life_days: 5, q10: 2.8}
+      - input: ref('stg_markets')
+        rows:
+          - {market: 'Hyderabad', latitude: 17.3850, longitude: 78.4867}
+          - {market: 'Mumbai', latitude: 19.0760, longitude: 72.8777}
+    expect:
+      rows:
+        - {event_id: 'e1', is_trip_start: 1, trip_seq: 1, risk_status: 'HEALTHY'}
+        - {event_id: 'e2', is_trip_start: 0, trip_seq: 1, risk_status: 'HEALTHY'}
+        - {event_id: 'e3', is_trip_start: 1, trip_seq: 2, risk_status: 'HEALTHY'}
+        - {event_id: 'e4', is_trip_start: 1, trip_seq: 1, risk_status: 'CRITICAL'}
+        - {event_id: 'e5', is_trip_start: 1, trip_seq: 1, risk_status: 'AT_RISK'}

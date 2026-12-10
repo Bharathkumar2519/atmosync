@@ -1,0 +1,13 @@
+.env
+.venv/
+.venv-dbt/
+__pycache__/
+*.pyc
+.pytest_cache/
+dbt/atmosync_dbt/target/
+dbt/atmosync_dbt/logs/
+dbt/atmosync_dbt/dbt_packages/
+.vscode/
+data/out/
+
+data/out/

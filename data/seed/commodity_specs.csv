@@ -1,0 +1,6 @@
+commodity,temp_min_c,temp_max_c,humidity_min_pct,humidity_max_pct,shelf_life_days,q10
+tomato,10,13,90,95,10,2.2
+banana,13,15,85,95,8,2.5
+mango,10,13,85,90,10,2.3
+grapes,0,2,90,95,14,2.0
+strawberry,0,2,90,95,5,2.8

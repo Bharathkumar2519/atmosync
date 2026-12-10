@@ -1,0 +1,48 @@
+name: atmosync_dbt
+version: "1.0.0"
+config-version: 2
+profile: atmosync
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  atmosync_dbt:
+    staging:
+      +materialized: view
+      +schema: STAGING
+    intermediate:
+      +materialized: view
+      +schema: INTERMEDIATE
+    marts:
+      +materialized: table
+      +schema: MARTS
+      +grants:
+        select: ["ATMOSYNC_BI_ROLE"]
+
+seeds:
+  atmosync_dbt:
+    +schema: STAGING
+    +quote_columns: false
+vars:
+  road_factor: 1.25
+  avg_speed_kmh: 55.0
+  payload_kg: 12000
+  transport_cost_inr_per_tonne_km: 4.5
+  min_sellable_quality_pct: 30
+  salvage_factor: 0.10
+  active_window_minutes: 60
+  trip_gap_minutes: 30
+  shock_g_threshold: 1.0
+  shock_loss_pct: 0.5
+  at_risk_score: 30
+  critical_score: 60
+  min_benefit_inr: 5000
+  feasibility_margin: 1.2

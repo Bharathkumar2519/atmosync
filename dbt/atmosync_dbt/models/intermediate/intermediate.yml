@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: int_spoilage_readings
+    description: "Per-reading SYNTHETIC spoilage model: quality remaining, time-to-spoilage, risk score and status."
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: risk_status
+        data_tests:
+          - accepted_values:
+              values: ['HEALTHY', 'AT_RISK', 'CRITICAL']

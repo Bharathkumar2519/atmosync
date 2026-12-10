@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: mart_container_health
+    columns:
+      - name: container_id
+        data_tests: [unique, not_null]
+      - name: risk_status
+        data_tests:
+          - accepted_values:
+              values: ['HEALTHY', 'AT_RISK', 'CRITICAL']
+  - name: mart_arbitrage_candidates
+  - name: mart_arbitrage_recommendations
+    columns:
+      - name: container_id
+        data_tests: [unique, not_null]
+  - name: mart_telemetry_timeseries
+  - name: mart_price_comparison
+  - name: mart_executive_summary

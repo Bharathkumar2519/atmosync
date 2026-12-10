@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: raw
+    database: ATMOSYNC
+    schema: RAW
+    description: "Raw SYNTHETIC data loaded by the Python consumer and loader scripts."
+    tables:
+      - name: raw_telemetry
+        columns:
+          - name: event_id
+            data_tests: [unique, not_null]
+          - name: container_id
+            data_tests: [not_null]
+          - name: event_ts
+            data_tests: [not_null]
+      - name: raw_commodity_prices
+        columns:
+          - name: price_inr_per_kg
+            data_tests: [not_null]

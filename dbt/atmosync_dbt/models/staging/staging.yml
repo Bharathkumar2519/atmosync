@@ -1,0 +1,46 @@
+version: 2
+
+seeds:
+  - name: markets
+    columns:
+      - name: market
+        data_tests: [unique, not_null]
+  - name: commodity_specs
+    columns:
+      - name: commodity
+        data_tests: [unique, not_null]
+
+models:
+  - name: stg_telemetry
+    description: "Deduplicated, validated SYNTHETIC telemetry, one row per event_id."
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: container_id
+        data_tests: [not_null]
+      - name: event_ts
+        data_tests: [not_null]
+      - name: commodity
+        data_tests:
+          - relationships:
+              to: ref('stg_commodity_specs')
+              field: commodity
+      - name: origin_market
+        data_tests:
+          - relationships:
+              to: ref('stg_markets')
+              field: market
+      - name: destination_market
+        data_tests:
+          - relationships:
+              to: ref('stg_markets')
+              field: market
+  - name: stg_commodity_prices
+    description: "SYNTHETIC daily commodity prices in INR per kg."
+    columns:
+      - name: price_date
+        data_tests: [not_null]
+      - name: price_inr_per_kg
+        data_tests: [not_null]
+  - name: stg_markets
+  - name: stg_commodity_specs
